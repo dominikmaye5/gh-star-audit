@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dominikmaye5.github.io/gh-star-audit/sitemap.xml

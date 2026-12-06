@@ -1,0 +1,29 @@
+{
+  "name": "gh-star-audit",
+  "version": "0.1.0",
+  "description": "Read-only GitHub star credibility, fork-ratio skew, and velocity anomaly auditor CLI and stdio MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://gitstar.dev/audit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dominikmaye5/gh-star-audit"
+  },
+  "bin": {
+    "gh-star-audit": "./src/cli.ts",
+    "gh-star-audit-mcp": "./src/mcp.ts"
+  },
+  "keywords": [
+    "github",
+    "github-stars",
+    "fake-star-detector",
+    "fork-ratio",
+    "open-source",
+    "mcp",
+    "audit",
+    "cli"
+  ],
+  "scripts": {
+    "test": "bun test"
+  }
+}

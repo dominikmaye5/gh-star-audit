@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      githubToken:
+        type: string
+        description: Optional GitHub personal access token for higher REST API rate limits
+  commandFunction: |-
+    (config) => ({
+      command: "bun",
+      args: ["run", "packages/cli-ts/src/mcp.ts"],
+      env: config.githubToken ? { GITHUB_TOKEN: config.githubToken } : {}
+    })

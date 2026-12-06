@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.dominikmaye5/gh-star-audit",
+  "description": "Read-only MCP server auditing GitHub repository star credibility, fork-to-star skew, and burst velocity anomalies.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/dominikmaye5/gh-star-audit",
+    "source": "github"
+  },
+  "websiteUrl": "https://gitstar.dev/audit"
+}

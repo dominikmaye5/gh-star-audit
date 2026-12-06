@@ -1,0 +1,19 @@
+name: GitHub Star Credibility Audit
+description: Audits repository fork-to-star balance, velocity spike concentration, and pre-launch credibility signals.
+inputs:
+  repo:
+    description: Target repository in owner/repo format
+    required: true
+  github-token:
+    description: Optional GitHub token to avoid unauthenticated rate limits
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        bun run "${{ github.action_path }}/packages/cli-ts/src/cli.ts" "${{ inputs.repo }}" --markdown | tee -a "$GITHUB_STEP_SUMMARY"
