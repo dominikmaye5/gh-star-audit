@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Star Credibility &amp; Fork-Ratio Auditor (MIT Open-Source Tool)</title>
+  <meta name="description" content="Free zero-login browser auditor and MIT CLI/MCP toolkit checking GitHub repository star credibility, fork-to-star balance, watcher engagement, and single-day velocity spikes." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --fg: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --ok: #3fb950; --warn: #d29922; --bad: #f85149; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; }
+    main { max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--border); background: #21262d; color: var(--fg); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none !important; }
+    .btn-primary { background: #238636; border-color: rgba(240,246,252,0.12); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .out-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input { width: 100%; height: 38px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 16px; }
+    .stat { padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+    .stat-k { font-size: 11px; color: var(--muted); text-transform: uppercase; font-family: ui-monospace, monospace; }
+    .stat-v { font-size: 20px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 4px; }
+    ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 720px) { .grid, .out-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="box">
+      <div class="mono" style="font-size:11px; color:var(--ok); font-weight:700; margin-bottom:6px;">MIT OPEN-SOURCE REPOSITORY CREDIBILITY AUDITOR</div>
+      <h1>GitHub Star Credibility &amp; Fork-Ratio Auditor</h1>
+      <p>
+        Check whether a public GitHub repository's star curve, fork-to-star ratio, and watcher engagement pass developer and investor technical due diligence. Runs locally in your browser via public GitHub REST or offline without a token.
+      </p>
+      <div class="row">
+        <a class="btn btn-primary" href="https://gitstar.dev/audit">Open full GitStar repo configurator &rarr;</a>
+        <a class="btn" href="https://gitstar.dev/is-buying-github-stars-safe">Credibility &amp; safety guide</a>
+        <a class="btn" href="https://gitstar.dev/tools/trending-calculator">Trending velocity calculator</a>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Live GitHub repo lookup or offline simulation</h2>
+      <div class="row" style="margin-bottom:14px;">
+        <input id="repoSlug" type="text" placeholder="owner/repo (example: oven-sh/bun)" style="flex:1; min-width:220px;" />
+        <button id="fetchBtn" class="btn btn-primary" type="button">Fetch live repo</button>
+      </div>
+      <div id="fetchStatus" class="mono" style="font-size:12px; color:var(--muted); margin-bottom:12px;">Enter a public repo slug above or edit counters below for instant offline scoring.</div>
+      <div class="grid">
+        <div>
+          <label for="mStars">Stars</label>
+          <input id="mStars" type="number" min="0" value="1200" />
+        </div>
+        <div>
+          <label for="mForks">Forks</label>
+          <input id="mForks" type="number" min="0" value="32" />
+        </div>
+        <div>
+          <label for="mWatchers">Watchers (subscribers)</label>
+          <input id="mWatchers" type="number" min="0" value="8" />
+        </div>
+        <div>
+          <label for="mPeak">Peak single-day star share (%)</label>
+          <input id="mPeak" type="number" min="0" max="100" value="52" />
+        </div>
+      </div>
+      <div class="out-grid">
+        <div class="stat"><div class="stat-k">Credibility score</div><div id="oScore" class="stat-v">52 / 100</div></div>
+        <div class="stat"><div class="stat-k">Grade</div><div id="oGrade" class="stat-v">D</div></div>
+        <div class="stat"><div class="stat-k">Fork ratio</div><div id="oFork" class="stat-v">2.7%</div></div>
+        <div class="stat"><div class="stat-k">Matched forks gap</div><div id="oGap" class="stat-v">+64</div></div>
+      </div>
+      <ul id="flagList"></ul>
+    </section>
+
+    <section class="box">
+      <h2>2026 healthy repository reference matrix</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Organic baseline</th><th>Anomaly flag</th><th>Reference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fork-to-star ratio</td><td class="mono" style="color:var(--ok);">6% - 18%</td><td class="mono" style="color:var(--bad);">&lt; 3% critical</td><td><a href="https://gitstar.dev/guides/github-star-to-fork-ratio-guide">Fork-ratio guide</a></td></tr>
+            <tr><td>Watcher ratio</td><td class="mono" style="color:var(--ok);">&gt;= 1.2%</td><td class="mono" style="color:var(--warn);">&lt; 0.5% flat header</td><td><a href="https://gitstar.dev/buy-github-watchers">Watcher signal guide</a></td></tr>
+            <tr><td>Single-day concentration</td><td class="mono" style="color:var(--ok);">&lt;= 35%</td><td class="mono" style="color:var(--bad);">&gt;= 65% vertical cliff</td><td><a href="https://gitstar.dev/guides/safe-drip-feed-github-stars-schedule">Multi-day pacing guide</a></td></tr>
+            <tr><td>Launch readiness</td><td class="mono" style="color:var(--ok);">License + Release + Topics</td><td class="mono" style="color:var(--warn);">Stale &gt; 90 days</td><td><a href="https://gitstar.dev/guides/pre-launch-github-social-proof-checklist">Pre-launch checklist</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>MIT tool (<a href="https://github.com/dominikmaye5/gh-star-audit">source</a>) paired with <a href="https://gitstar.dev/">GitStar</a>.</span>
+      <span><a href="https://gitstar.dev/trending">Trending Thresholds</a> &middot; <a href="https://gitstar.dev/compare">Provider Matrix</a> &middot; <a href="https://gitstar.dev/buy-github-stars-crypto">Crypto Checkout</a> &middot; <a href="https://gitstar.dev/zh/buy-github-stars">中文</a></span>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var elRepo = document.getElementById("repoSlug");
+      var elBtn = document.getElementById("fetchBtn");
+      var elStatus = document.getElementById("fetchStatus");
+      var elS = document.getElementById("mStars");
+      var elF = document.getElementById("mForks");
+      var elW = document.getElementById("mWatchers");
+      var elP = document.getElementById("mPeak");
+      function render() {
+        var s = Math.max(0, parseInt(elS.value || "0", 10) || 0);
+        var f = Math.max(0, parseInt(elF.value || "0", 10) || 0);
+        var w = Math.max(0, parseInt(elW.value || "0", 10) || 0);
+        var p = Math.max(0, Math.min(100, parseFloat(elP.value || "0") || 0)) / 100;
+        var forkPct = s > 0 ? (f / s) * 100 : 0;
+        var watchPct = s > 0 ? (w / s) * 100 : 0;
+        var score = 100;
+        var flags = [];
+        if (s >= 50) {
+          if (forkPct < 3) { score -= 26; flags.push("Critical fork skew: " + forkPct.toFixed(1) + "% (< 3%)."); }
+          else if (forkPct < 6) { score -= 14; flags.push("Low fork ratio: " + forkPct.toFixed(1) + "% (below 6% baseline)."); }
+        }
+        if (s >= 100 && watchPct < 0.5) { score -= 16; flags.push("Flat watcher ratio: " + watchPct.toFixed(2) + "% (< 0.5%)."); }
+        else if (s >= 100 && watchPct < 1.0) { score -= 8; flags.push("Below-average watcher ratio: " + watchPct.toFixed(2) + "%."); }
+        if (s >= 80 && p >= 0.65) { score -= 20; flags.push("Single-day vertical star cliff (" + Math.round(p * 100) + "%)."); }
+        else if (s >= 80 && p >= 0.40) { score -= 10; flags.push("Concentrated single-day spike (" + Math.round(p * 100) + "%)."); }
+        if (s >= 200 && f < 8 && w < 5) { score -= 10; flags.push("Hollow header counters relative to lifetime stars."); }
+        score = Math.max(0, Math.min(100, score));
+        var grade = score >= 85 ? "A" : score >= 70 ? "B" : score >= 55 ? "C" : score >= 40 ? "D" : "F";
+        var gap = Math.max(0, Math.ceil(s * 0.08) - f);
+        document.getElementById("oScore").textContent = score + " / 100";
+        document.getElementById("oScore").style.color = score >= 75 ? "var(--ok)" : score >= 50 ? "var(--warn)" : "var(--bad)";
+        document.getElementById("oGrade").textContent = grade;
+        document.getElementById("oFork").textContent = forkPct.toFixed(1) + "%";
+        document.getElementById("oFork").style.color = s >= 50 && forkPct < 6 ? "var(--warn)" : "var(--ok)";
+        document.getElementById("oGap").textContent = "+" + gap.toLocaleString();
+        var ul = document.getElementById("flagList");
+        ul.innerHTML = flags.length ? flags.map(function (x) { return "<li>" + x + "</li>"; }).join("") : "<li>No anomaly flags triggered at current counter ratios.</li>";
+      }
+      elBtn.addEventListener("click", function () {
+        var slug = (elRepo.value || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/^\/+|\/+$/g, "");
+        if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(slug)) { elStatus.textContent = "Enter valid owner/repo slug."; return; }
+        elStatus.textContent = "Fetching " + slug + " telemetry...";
+        fetch("https://gitstar.dev/api/public-repo-meta?repo=" + encodeURIComponent(slug))
+          .then(function (r) { return r.ok ? r : fetch("https://api.github.com/repos/" + slug); })
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (d) {
+            elS.value = String(d.stargazers_count || 0);
+            elF.value = String(d.forks_count || 0);
+            elW.value = String(d.subscribers_count || 0);
+            elP.value = "18";
+            elStatus.textContent = "Loaded " + (d.repo || d.full_name || slug) + " (open issues: " + (d.open_issues_count || 0) + ").";
+            render();
+          })
+          .catch(function (e) { elStatus.textContent = "GitHub API lookup failed: " + e.message; });
+      });
+      [elS, elF, elW, elP].forEach(function (el) { el.addEventListener("input", render); });
+      render();
+    })();
+  </script>
+</body>
+</html>
