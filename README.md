@@ -19,6 +19,10 @@ Zero-dependency open-source CLI, GitHub Action, Go package, and read-only MCP se
 | Maintainer and metadata readiness | 15 | License, topics, description, release tag, push <= 90d | Stale repo or missing OSS trust signals |
 | Counter proportionality | 10 | Balanced stars / forks / watchers | High stars with near-zero forks and watchers |
 
+## Hosted Browser Auditor
+
+Run the live 5-signal credibility check with zero setup at [gitstar.dev/tools/star-audit](https://gitstar.dev/tools/star-audit).
+
 ## Quickstart
 
 Audit any public repository via Bun / TypeScript:
