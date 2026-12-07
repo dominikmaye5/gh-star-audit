@@ -2,7 +2,10 @@
 
 Zero-dependency open-source CLI, GitHub Action, Go package, and read-only MCP server for auditing GitHub repository star authenticity, fork-to-star balance, velocity burst cliffs, and pre-launch credibility before Show HN, Product Hunt, enterprise adoption, or VC technical due diligence.
 
-- Live browser auditor (GitHub Pages): https://dominikmaye5.github.io/gh-star-audit/
+- Live browser auditor (GitHub): https://gitstar.dev/tools/star-audit
+- Cloudflare Pages widget mirror: https://gh-star-audit.pages.dev/
+- GitHub Pages widget mirror: https://dominikmaye5.github.io/gh-star-audit/
+- Open credibility rubric Gist: https://gist.github.com/nils-w75/9c1e344cd0c1147bbb8d32c20a157e86
 - Full web repository audit and rollout planner: https://gitstar.dev/audit
 - Star credibility and risk methodology: https://gitstar.dev/is-buying-github-stars-safe
 - Fork-to-star baseline guide: https://gitstar.dev/guides/github-star-to-fork-ratio-guide

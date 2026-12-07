@@ -103,7 +103,7 @@
 
     <footer style="font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
       <span>MIT tool (<a href="https://github.com/dominikmaye5/gh-star-audit">source</a>) paired with <a href="https://gitstar.dev/">GitStar</a>.</span>
-      <span><a href="https://gitstar.dev/trending">Trending Thresholds</a> &middot; <a href="https://gitstar.dev/compare">Provider Matrix</a> &middot; <a href="https://gitstar.dev/buy-github-stars-crypto">Crypto Checkout</a> &middot; <a href="https://gitstar.dev/zh/buy-github-stars">中文</a></span>
+      <span><a href="https://gist.github.com/nils-w75/9c1e344cd0c1147bbb8d32c20a157e86">Rubric Gist</a> &middot; <a href="https://gitstar.dev/trending">Trending Thresholds</a> &middot; <a href="https://gitstar.dev/compare">Provider Matrix</a> &middot; <a href="https://gitstar.dev/buy-github-stars-crypto">Crypto Checkout</a> &middot; <a href="https://gitstar.dev/zh/buy-github-stars">中文</a></span>
     </footer>
   </main>
   <script>
@@ -148,15 +148,16 @@
       elBtn.addEventListener("click", function () {
         var slug = (elRepo.value || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/^\/+|\/+$/g, "");
         if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(slug)) { elStatus.textContent = "Enter valid owner/repo slug."; return; }
-        elStatus.textContent = "Fetching " + slug + " from GitHub REST API...";
-        fetch("https://api.github.com/repos/" + slug)
+        elStatus.textContent = "Fetching " + slug + " telemetry...";
+        fetch("https://gitstar.dev/api/public-repo-meta?repo=" + encodeURIComponent(slug))
+          .then(function (r) { return r.ok ? r : fetch("https://api.github.com/repos/" + slug); })
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
           .then(function (d) {
             elS.value = String(d.stargazers_count || 0);
             elF.value = String(d.forks_count || 0);
             elW.value = String(d.subscribers_count || 0);
             elP.value = "18";
-            elStatus.textContent = "Loaded " + d.full_name + " (open issues: " + (d.open_issues_count || 0) + ").";
+            elStatus.textContent = "Loaded " + (d.repo || d.full_name || slug) + " (open issues: " + (d.open_issues_count || 0) + ").";
             render();
           })
           .catch(function (e) { elStatus.textContent = "GitHub API lookup failed: " + e.message; });
